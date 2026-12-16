@@ -1,17 +1,70 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#087e8b"/>
-      <stop offset="1" stop-color="#123f80"/>
+    <linearGradient id="bg" x1="32" y1="24" x2="480" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#63cfff"/>
+      <stop offset=".48" stop-color="#7774e8"/>
+      <stop offset="1" stop-color="#ef77c4"/>
     </linearGradient>
+    <linearGradient id="card" x1="90" y1="96" x2="425" y2="418" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8fdcff"/>
+      <stop offset=".5" stop-color="#7d80ed"/>
+      <stop offset="1" stop-color="#d46bd1"/>
+    </linearGradient>
+    <radialGradient id="bubble" cx=".35" cy=".25" r=".75">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#d4efff" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#7c91eb" stop-opacity=".9"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#4a4db1" flood-opacity=".28"/>
+    </filter>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <circle cx="256" cy="256" r="150" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="18"/>
-  <rect x="208" y="136" width="96" height="180" rx="48" fill="#ffffff"/>
-  <rect x="222" y="152" width="68" height="148" rx="34" fill="#75d9db" opacity=".9"/>
-  <path d="M172 256v18c0 46 38 84 84 84s84-38 84-84v-18" fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round"/>
-  <path d="M256 358v54M205 412h102" fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round"/>
-  <path d="M344 322c40-20 64-53 64-93" fill="none" stroke="#ffe3a3" stroke-width="18" stroke-linecap="round"/>
-  <path d="M408 229c20 8 34 26 34 48" fill="none" stroke="#f0a7dc" stroke-width="18" stroke-linecap="round"/>
-  <text x="256" y="138" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="52" font-weight="700">AEONIC</text>
+
+  <rect x="18" y="18" width="476" height="476" rx="112" fill="url(#bg)"/>
+  <circle cx="114" cy="110" r="86" fill="#fff" opacity=".10"/>
+  <circle cx="428" cy="388" r="138" fill="#fff" opacity=".08"/>
+
+  <g filter="url(#shadow)">
+    <rect x="78" y="86" width="356" height="348" rx="52" fill="#a9c8ff" opacity=".42" transform="rotate(-5 256 260)"/>
+    <rect x="62" y="108" width="382" height="314" rx="48" fill="url(#card)" stroke="#fff" stroke-opacity=".88" stroke-width="10" transform="rotate(3 253 265)"/>
+    <rect x="98" y="132" width="314" height="238" rx="36" fill="#ffffff" fill-opacity=".10" stroke="#fff" stroke-opacity=".62" stroke-width="6"/>
+  </g>
+
+  <text x="256" y="192" text-anchor="middle" fill="#fff" stroke="#dbeaff" stroke-width="2" paint-order="stroke"
+        font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="900" letter-spacing="3">AEONIC</text>
+  <path d="M138 214c64-50 92 58 154-4 38-38 70-28 91-6" fill="none" stroke="#5ed8ff" stroke-width="8" stroke-linecap="round"/>
+  <text x="256" y="244" text-anchor="middle" fill="#f6fbff" font-family="Arial, Helvetica, sans-serif"
+        font-size="25" font-weight="700" letter-spacing="10">ALCIEN</text>
+
+  <g filter="url(#shadow)">
+    <circle cx="256" cy="290" r="86" fill="url(#bubble)" stroke="#fff" stroke-opacity=".92" stroke-width="8"/>
+    <rect x="226" y="216" width="60" height="108" rx="30" fill="#fff"/>
+    <rect x="238" y="230" width="36" height="80" rx="18" fill="#6a88db"/>
+    <path d="M238 248h36M238 268h36M238 288h36" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M256 324v38M220 364h72" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+  </g>
+
+  <g fill="#fff" font-family="Arial, Helvetica, sans-serif" font-weight="900">
+    <text x="112" y="348" font-size="30" transform="rotate(-5 112 348)">VOZ</text>
+    <text x="106" y="394" font-size="27" transform="rotate(-3 106 394)">AUDIO · VIDEO</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="345" y="302" width="112" height="112" rx="30" fill="url(#card)" stroke="#fff" stroke-opacity=".9" stroke-width="8"/>
+    <path d="M380 330l48 28-48 28z" fill="#fff"/>
+  </g>
+
+  <g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M130 438v-30l58-19v28" opacity=".8"/>
+    <path d="M188 417v-30l58-19v28" opacity=".8"/>
+  </g>
+  <path d="M362 242v-46l42-12v44" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="352" cy="244" r="12" fill="#fff"/>
+  <circle cx="394" cy="228" r="12" fill="#fff"/>
+
+  <g fill="#fff">
+    <circle cx="90" cy="78" r="7" opacity=".85"/>
+    <circle cx="424" cy="94" r="5" opacity=".9"/>
+    <circle cx="62" cy="196" r="5" opacity=".75"/>
+  </g>
 </svg>
