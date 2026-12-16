@@ -1,0 +1,19 @@
+{
+  "name": "Creaciones AEONIC Joss",
+  "short_name": "AEONIC Joss",
+  "description": "Creación de videos publicitarios, voces y herramientas para ventas.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef6fb",
+  "theme_color": "#073b65",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
