@@ -1,340 +1,167 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#073b65">
-  <title>AEONIC - Creador de videos</title>
-  <style>
-    :root { color-scheme: light; font-family: Arial, sans-serif; color:#18324d; background:#eef6fb }
-    * { box-sizing:border-box }
-    body { margin:0; min-height:100vh; background:linear-gradient(145deg,#f8fbff,#e8f2fb) }
-    header { position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:10px; padding:14px 16px; background:#073b65; color:#fff }
-    header a { color:#fff; text-decoration:none; font-size:22px }
-    header h1 { margin:0; font-size:18px }
-    main { width:min(100%,760px); margin:auto; padding:16px }
-    .card { margin-bottom:14px; padding:16px; border:1px solid #d5e4ef; border-radius:18px; background:#fff; box-shadow:0 8px 24px rgb(22 61 95 / 8%) }
-    h2 { margin:0 0 12px; font-size:19px }
-    label { display:block; margin:12px 0 5px; color:#53697c; font-size:13px }
-    input, textarea, button { width:100%; font-size:16px }
-    input, textarea { padding:11px; border:1px solid #bfcfdb; border-radius:10px; background:#fff }
-    textarea { min-height:64px; resize:vertical }
-    .button { margin-top:10px; padding:13px; border:0; border-radius:12px; background:#087e8b; color:#fff; font-weight:bold }
-    .button.secondary { background:#1656a0 }
-    .button:disabled { opacity:.55 }
-    .photo-list { display:grid; gap:10px; margin-top:10px }
-    .photo { display:grid; grid-template-columns:82px 1fr; gap:10px; align-items:center; padding:10px; border:1px solid #dde7ef; border-radius:12px }
-    .photo img { width:82px; height:82px; object-fit:cover; border-radius:8px }
-    .photo input { margin-top:5px }
-    canvas { width:100%; height:auto; border-radius:14px; background:#111 }
-    video { width:100%; border-radius:14px; background:#111 }
-    .status { min-height:22px; margin-top:10px; color:#53697c }
-    .hidden { display:none }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c4b5fd">
+<title>AEONIC FINAL 100 - JOS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fdf6ec;color:#1e293b}
+header{background:linear-gradient(90deg,#c4b5fd,#f9a8d4,#fdba74);padding:14px;text-align:center}
+header h1{margin:0;font-size:22px}
+header p{margin:7px 0 0}
+.tabs{display:flex;gap:6px;padding:10px;background:#fff7ed;overflow-x:auto;position:sticky;top:0;z-index:20}
+.tabs button{border:0;padding:10px 13px;border-radius:999px;background:#e2e8f0;color:#1e293b;white-space:nowrap;font-weight:bold}
+.tabs button.active{background:#a855f7;color:white}
+.wrap{padding:12px;max-width:950px;margin:auto}
+.card{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:14px;margin-bottom:12px}
+.small{font-size:12px;color:#64748b}
+label{font-size:13px;color:#475569;display:block;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #cbd5e1;background:white;color:#1e293b;font-size:16px}
+.btn{border:0;padding:12px;border-radius:12px;font-weight:bold;width:100%;margin-top:8px;font-size:15px;background:#a855f7;color:white}
+.g{background:#22c55e;color:white}.p{background:#a855f7;color:white}.b{background:#3b82f6;color:white}.pk{background:#ec4899;color:white}.o{background:#f97316;color:white}
+.item{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px;margin-top:10px;overflow-wrap:anywhere}
+audio,video{width:100%;margin-top:8px}
+img.foto{width:90px;height:90px;object-fit:cover;border-radius:10px;margin:4px}
+.mini{padding:7px 10px;border-radius:999px;border:0;font-weight:bold;margin:4px 4px 0 0;font-size:12px}
+.mg{background:#22c55e;color:#fff}.mb{background:#3b82f6;color:#fff}.mr{background:#ef4444;color:#fff}
+.pill{display:inline-block;background:#22c55e;color:white;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:bold}
+#videoCanvas{width:100%;border-radius:12px;background:#000}
+.photo-fields{display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hidden{display:none!important}
+@media(max-width:480px){header p{font-size:13px}.tabs{gap:4px}.tabs button{padding:9px 11px}.row{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <header>
-    <a href="index.html" aria-label="Volver">&#8592;</a>
-    <h1>Creador de videos AEONIC</h1>
-  </header>
-  <main>
-    <section class="card">
-      <h2>1. Archivos</h2>
-      <label>Música MP3, WAV o audio compatible</label>
-      <input id="music" type="file" accept="audio/*">
-      <label>Fotos</label>
-      <input id="photos" type="file" accept="image/*" multiple>
-      <div id="photoList" class="photo-list"></div>
-    </section>
-
-    <section class="card">
-      <h2>2. Diseño</h2>
-      <label>Texto principal</label>
-      <input id="titleText" value="CREACIONES JOSS">
-      <label>Texto inferior</label>
-      <textarea id="footerText">Visítanos · Gracias por preferirnos</textarea>
-      <canvas id="canvas" width="1280" height="720"></canvas>
-    </section>
-
-    <section class="card">
-      <h2>3. Crear y guardar</h2>
-      <button id="create" class="button">Crear video publicitario</button>
-      <div id="status" class="status" role="status"></div>
-      <div id="result"></div>
-    </section>
-  </main>
-
-  <script>
-    var photoItems = [];
-    var currentVideoBlob = null;
-
-    var musicInput = document.getElementById("music");
-    var photosInput = document.getElementById("photos");
-    var photoList = document.getElementById("photoList");
-    var canvas = document.getElementById("canvas");
-    var context = canvas.getContext("2d");
-    var statusBox = document.getElementById("status");
-    var result = document.getElementById("result");
-    var createButton = document.getElementById("create");
-
-    function setStatus(text) {
-      statusBox.textContent = text;
-    }
-
-    function loadImage(file) {
-      return new Promise(function (resolve, reject) {
-        var url = URL.createObjectURL(file);
-        var image = new Image();
-        image.onload = function () { resolve({ image:image, url:url }); };
-        image.onerror = function () { URL.revokeObjectURL(url); reject(new Error("No se pudo abrir una foto")); };
-        image.src = url;
-      });
-    }
-
-    function fitImage(image) {
-      var scale = Math.max(canvas.width / image.width, canvas.height / image.height);
-      var width = image.width * scale;
-      var height = image.height * scale;
-      context.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
-    }
-
-    function drawFrame(image, progress) {
-      context.fillStyle = "#111827";
-      context.fillRect(0, 0, canvas.width, canvas.height);
-      if (image) fitImage(image);
-
-      var overlay = context.createLinearGradient(0, 470, 0, 720);
-      overlay.addColorStop(0, "rgba(5,15,40,0)");
-      overlay.addColorStop(1, "rgba(5,15,40,.82)");
-      context.fillStyle = overlay;
-      context.fillRect(0, 470, canvas.width, 250);
-
-      context.fillStyle = "#fff";
-      context.textAlign = "left";
-      context.font = "900 58px Arial";
-      context.fillText(document.getElementById("titleText").value || "CREACIONES JOSS", 64, 610);
-      context.font = "700 30px Arial";
-      context.fillText(document.getElementById("footerText").value || "", 68, 665);
-
-      context.fillStyle = "rgba(255,255,255,.85)";
-      context.fillRect(64, 690, 1152, 8);
-      context.fillStyle = "#4de4c5";
-      context.fillRect(64, 690, 1152 * progress, 8);
-    }
-
-    photosInput.addEventListener("change", async function () {
-      photoItems = [];
-      photoList.innerHTML = "";
-      for (var i = 0; i < photosInput.files.length; i++) {
-        try {
-          var loaded = await loadImage(photosInput.files[i]);
-          var item = { loaded:loaded, seconds:5, text:"" };
-          photoItems.push(item);
-
-          var row = document.createElement("div");
-          row.className = "photo";
-          row.innerHTML = '<img src="' + loaded.url + '" alt=""><div>' +
-            '<b>Foto ' + (i + 1) + '</b>' +
-            '<label>Texto o precio</label><input class="photo-text" value="" placeholder="Ej. Pizza $8.000">' +
-            '<label>Segundos</label><input class="photo-time" type="number" min="1" max="120" value="5">' +
-            '</div>';
-          photoList.appendChild(row);
-
-          (function (index, textInput, timeInput) {
-            textInput.addEventListener("input", function () { photoItems[index].text = textInput.value; });
-            timeInput.addEventListener("input", function () { photoItems[index].seconds = Math.max(1, parseFloat(timeInput.value) || 5); });
-          })(i, row.querySelector(".photo-text"), row.querySelector(".photo-time"));
-        } catch (error) {
-          setStatus(error.message);
-        }
-      }
-      if (photoItems[0]) drawFrame(photoItems[0].loaded.image, 0);
-    });
-
-    function getMediaRecorderMime() {
-      if (!window.MediaRecorder) return null;
-      var candidates = [
-        "video/mp4",
-        'video/mp4;codecs="avc1.42E01E,mp4a.40.2"',
-        "video/webm;codecs=vp9,opus",
-        "video/webm;codecs=vp8,opus",
-        "video/webm"
-      ];
-      for (var i = 0; i < candidates.length; i++) {
-        if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(candidates[i])) {
-          return candidates[i];
-        }
-      }
-      return "";
-    }
-
-    async function decodeMusic(file) {
-      var AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      var audioContext = new AudioContextClass();
-      var arrayBuffer = await file.arrayBuffer();
-      var buffer = await audioContext.decodeAudioData(arrayBuffer.slice(0));
-      await audioContext.close();
-      return buffer;
-    }
-
-    async function playMusic(file, onEnded) {
-      var url = URL.createObjectURL(file);
-      var audio = new Audio(url);
-      audio.preload = "auto";
-      audio.crossOrigin = "anonymous";
-      audio.onended = onEnded;
-      await audio.play();
-      return { audio:audio, url:url };
-    }
-
-    function waitForAudio(audio) {
-      return new Promise(function (resolve) {
-        if (audio.ended || audio.duration === 0) resolve();
-        else {
-          var done = function () {
-            audio.removeEventListener("ended", done);
-            resolve();
-          };
-          audio.addEventListener("ended", done, { once:true });
-        }
-      });
-    }
-
-    function saveOrShare(blob, filename) {
-      var url = URL.createObjectURL(blob);
-      var file = null;
-      try {
-        file = new File([blob], filename, { type: blob.type || "video/mp4" });
-      } catch (_) {}
-
-      var share = document.createElement("button");
-      share.className = "button secondary";
-      share.textContent = "Compartir o guardar";
-      share.onclick = async function () {
-        if (navigator.canShare && file && navigator.canShare({ files:[file] })) {
-          try {
-            await navigator.share({ files:[file], title:filename });
-            return;
-          } catch (error) {
-            if (error.name === "AbortError") return;
-          }
-        }
-        var link = document.createElement("a");
-        link.href = url;
-        link.download = filename;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-      };
-
-      var video = document.createElement("video");
-      video.controls = true;
-      video.playsInline = true;
-      video.src = url;
-      result.replaceChildren(video, share);
-    }
-
-    createButton.addEventListener("click", async function () {
-      if (photoItems.length === 0) {
-        setStatus("Elige al menos una foto.");
-        return;
-      }
-      if (!musicInput.files[0]) {
-        setStatus("Elige la música que marcará la duración.");
-        return;
-      }
-      if (!canvas.captureStream) {
-        setStatus("Este navegador no permite crear video desde el lienzo.");
-        return;
-      }
-
-      var mime = getMediaRecorderMime();
-      if (!mime && !window.MediaRecorder) {
-        setStatus("Este navegador no admite la grabación de video.");
-        return;
-      }
-
-      createButton.disabled = true;
-      result.innerHTML = "";
-      setStatus("Preparando video...");
-
-      try {
-        var audioBuffer = await decodeMusic(musicInput.files[0]);
-        var totalSeconds = 0;
-        for (var i = 0; i < photoItems.length; i++) totalSeconds += photoItems[i].seconds;
-        var duration = Math.min(Math.max(audioBuffer.duration, totalSeconds), 360);
-        var videoStream = canvas.captureStream(30);
-        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        var audioContext = new AudioContextClass();
-        var destination = audioContext.createMediaStreamDestination();
-        var musicUrl = URL.createObjectURL(musicInput.files[0]);
-        var audioElement = new Audio(musicUrl);
-        var source = audioContext.createMediaElementSource(audioElement);
-        source.connect(destination);
-        source.connect(audioContext.destination);
-
-        var combined = new MediaStream();
-        videoStream.getVideoTracks().forEach(function (track) { combined.addTrack(track); });
-        destination.stream.getAudioTracks().forEach(function (track) { combined.addTrack(track); });
-
-        var recorderOptions = mime ? { mimeType:mime, videoBitsPerSecond:4000000 } : { videoBitsPerSecond:4000000 };
-        var recorder = new MediaRecorder(combined, recorderOptions);
-        var chunks = [];
-        recorder.ondataavailable = function (event) {
-          if (event.data && event.data.size) chunks.push(event.data);
-        };
-        var stopped = new Promise(function (resolve) { recorder.onstop = resolve; });
-        recorder.start(500);
-        await audioElement.play();
-
-        var started = performance.now();
-        var elapsed = 0;
-        var index = 0;
-        var before = 0;
-
-        await new Promise(function (resolve) {
-          var timer = setInterval(function () {
-            elapsed = (performance.now() - started) / 1000;
-            while (index < photoItems.length - 1 && elapsed >= before + photoItems[index].seconds) {
-              before += photoItems[index].seconds;
-              index++;
-            }
-            var item = photoItems[index];
-            var progress = elapsed / duration;
-            drawFrame(item.loaded.image, Math.min(1, progress));
-            if (item.text) {
-              context.fillStyle = "#fff";
-              context.font = "900 42px Arial";
-              context.textAlign = "right";
-              context.fillText(item.text, canvas.width - 64, 550);
-            }
-
-            if (elapsed >= duration || audioElement.ended) {
-              clearInterval(timer);
-              resolve();
-            }
-          }, 33);
-        });
-
-        recorder.stop();
-        await stopped;
-        audioElement.pause();
-        source.disconnect();
-        await audioContext.close();
-        URL.revokeObjectURL(musicUrl);
-
-        var blobType = mime && mime.indexOf("mp4") >= 0 ? "video/mp4" : (chunks[0] ? chunks[0].type : "video/webm");
-        currentVideoBlob = new Blob(chunks, { type:blobType });
-        var extension = blobType.indexOf("mp4") >= 0 ? "mp4" : "webm";
-        var filename = "AEONIC-video-" + Date.now() + "." + extension;
-        saveOrShare(currentVideoBlob, filename);
-        setStatus("Video listo. Puedes compartirlo o guardarlo.");
-      } catch (error) {
-        setStatus("No se pudo crear el video: " + (error.message || error));
-      } finally {
-        createButton.disabled = false;
-      }
-    });
-  </script>
+<header>
+  <h1>🎙️ AEONIC FINAL 100 - TODO ACTIVO</h1>
+  <p>Creaciones Joss • Caja conectada • Música manda • Cada foto con su tiempo</p>
+</header>
+<nav class="tabs" aria-label="Secciones del creador">
+  <button id="b-proyecto" class="active" onclick="ir('proyecto')">📁 Proyecto</button>
+  <button id="b-voz" onclick="ir('voz')">🎙️ Voz</button>
+  <button id="b-musica" onclick="ir('musica')">🎵 Música</button>
+  <button id="b-fotos" onclick="ir('fotos')">🖼️ Fotos</button>
+  <button id="b-mezcla" onclick="ir('mezcla')">🎛️ Mezcla</button>
+  <button id="b-video" onclick="ir('video')">🎬 Video</button>
+  <button id="b-caja" onclick="ir('caja')">📦 Caja</button>
+</nav>
+<main class="wrap">
+  <section id="sec-proyecto">
+    <div class="card">
+      <h2>📁 Proyecto</h2><span class="pill">● TODO ACTIVO - Caja conectada</span>
+      <label>Nombre</label><input id="nombre" value="Koss">
+      <label>Tipo</label><select id="tipo"><option>Publicidad restaurante</option><option>Publicidad productos</option><option>Relato</option><option>Cuento</option><option>Canción</option></select>
+      <label>Texto / precios</label><textarea id="guion">Bienvenidos - Producto y precio - Gracias</textarea>
+      <button class="btn g" onclick="guardarProyecto()">💾 Guardar proyecto</button>
+      <p class="small">Los archivos de la caja quedan en la memoria de este dispositivo mientras la página permanezca abierta.</p>
+    </div>
+  </section>
+  <section id="sec-voz" class="hidden"><div class="card">
+    <h2>🎙️ Voz</h2><label>Elige una grabación de voz</label>
+    <input type="file" id="inVoz" accept="audio/*">
+    <div id="listaVoces"></div>
+  </div></section>
+  <section id="sec-musica" class="hidden"><div class="card">
+    <h2>🎵 Música</h2><label>Elige música para el video</label>
+    <input type="file" id="inMusica" accept="audio/*">
+    <div id="listaMusicas"></div><p class="small">La duración de la música marca la duración final aproximada.</p>
+  </div></section>
+  <section id="sec-fotos" class="hidden"><div class="card">
+    <h2>🖼️ Fotos con precio y tiempo</h2><label>Elige una o varias fotos</label>
+    <input type="file" id="inFotos" accept="image/*" multiple>
+    <div id="listaFotos"></div>
+  </div></section>
+  <section id="sec-mezcla" class="hidden"><div class="card">
+    <h2>🎛️ Mezclador</h2>
+    <label>Voz</label><select id="selVoz"><option value="">-- Elige una voz --</option></select>
+    <div class="row"><div><label>Voz desde (segundos)</label><input type="number" id="vozDesde" value="0" min="0"></div><div><label>Voz hasta (0 = final)</label><input type="number" id="vozHasta" value="0" min="0"></div></div>
+    <label>Volumen de voz</label><input type="range" id="volVoz" min="0" max="100" value="90">
+    <label>Música</label><select id="selMusica"><option value="">-- Elige música --</option></select>
+    <div class="row"><div><label>Música desde (segundos)</label><input type="number" id="musDesde" value="0" min="0"></div><div><label>Música hasta (0 = final)</label><input type="number" id="musHasta" value="0" min="0"></div></div>
+    <label>Volumen de música</label><input type="range" id="volMusica" min="0" max="100" value="25">
+    <button class="btn g" onclick="crearMezcla()">🎧 Crear mezcla de voz + música</button>
+    <div id="mezclaResultado" class="item">La mezcla aparecerá aquí.</div>
+  </div></section>
+  <section id="sec-video" class="hidden"><div class="card">
+    <h2>🎬 Crear video publicitario</h2>
+    <p class="small">Combina fotos con sus precios y tiempos. Elige la mezcla si preparaste voz y música.</p>
+    <label>Mezcla de audio (opcional; si no eliges, se usa la música cargada)</label><select id="selMezclaVideo"><option value="">-- Usar música seleccionada --</option></select>
+    <label>Texto general del video</label><input id="textoVideo" value="Creaciones Joss - Bienvenidos">
+    <canvas id="videoCanvas" width="640" height="360"></canvas>
+    <p id="totalFotos" class="small">Total de fotos: 0 segundos</p>
+    <button class="btn p" id="btnCrearVideo" onclick="crearVideo()">🎬 Crear video</button>
+    <div id="videoResultado" class="item">Aquí aparecerá el video con controles y opciones para guardarlo o compartirlo.</div>
+  </div></section>
+  <section id="sec-caja" class="hidden"><div class="card">
+    <h2>📦 Caja / Producción</h2>
+    <p class="small">Los archivos se procesan en este dispositivo. Descárgalos o compártelos para guardarlos.</p>
+    <h3>🎙️ Voces</h3><div id="cajaVoces"></div>
+    <h3>🎵 Músicas</h3><div id="cajaMusicas"></div>
+    <h3>🖼️ Fotos</h3><div id="cajaFotos"></div>
+    <h3>🎧 Mezclas</h3><div id="cajaMezclas"></div>
+    <h3>🎬 Videos</h3><div id="cajaVideos"></div>
+  </div></section>
+</main>
+<script>
+"use strict";
+var voces=[],musicas=[],fotos=[],mezclas=[],videos=[];
+var audioContextClass=window.AudioContext||window.webkitAudioContext;
+var recorderMime="";
+function ir(section){["proyecto","voz","musica","fotos","mezcla","video","caja"].forEach(function(name){document.getElementById("sec-"+name).classList.toggle("hidden",name!==section);document.getElementById("b-"+name).classList.toggle("active",name===section);});}
+function safeText(value){return String(value||"").replace(/[&<>"']/g,function(char){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];});}
+function guardarProyecto(){try{localStorage.setItem("aeonicProyecto",JSON.stringify({nombre:document.getElementById("nombre").value,tipo:document.getElementById("tipo").value,guion:document.getElementById("guion").value}));alert("Proyecto guardado en este dispositivo.");}catch(error){alert("No se pudo guardar el proyecto: "+error.message);}}
+function selectHtml(id,items,placeholder){var el=document.getElementById(id),old=el.value;el.innerHTML='<option value="">'+placeholder+'</option>'+items.map(function(item,index){return '<option value="'+index+'">'+safeText(item.name)+'</option>';}).join("");if(old&&items[Number(old)])el.value=old;}
+function addFile(inputId,list,category){document.getElementById(inputId).addEventListener("change",function(event){Array.from(event.target.files||[]).forEach(function(file){var item={name:file.name,file:file,url:URL.createObjectURL(file)};if(category==="foto"){item.texto="";item.tiempo=5;}list.push(item);});event.target.value="";render();});}
+addFile("inVoz",voces,"voz");addFile("inMusica",musicas,"musica");addFile("inFotos",fotos,"foto");
+function downloadButton(url,name){return '<a class="mini mb" href="'+url+'" download="'+safeText(name)+'">⬇️ Descargar</a>';}
+function render(){
+  document.getElementById("listaVoces").innerHTML=voces.map(function(v,i){return '<div class="item"><b>'+safeText(v.name)+'</b><audio controls src="'+v.url+'"></audio><button class="mini mr" onclick="eliminar(\'voz\','+i+')">🗑️ Quitar</button></div>';}).join("")||'<p class="small">Aún no has elegido voz.</p>';
+  document.getElementById("listaMusicas").innerHTML=musicas.map(function(m,i){return '<div class="item"><b>'+safeText(m.name)+'</b><audio controls src="'+m.url+'"></audio><button class="mini mr" onclick="eliminar(\'musica\','+i+')">🗑️ Quitar</button></div>';}).join("")||'<p class="small">Aún no has elegido música.</p>';
+  document.getElementById("listaFotos").innerHTML=fotos.map(function(f,i){return '<div class="item photo-fields"><img class="foto" src="'+f.url+'" alt=""><div><b>'+safeText(f.name)+'</b><label>Texto / precio</label><input value="'+safeText(f.texto)+'" onchange="fotos['+i+'].texto=this.value"><label>Duración (segundos)</label><input type="number" min="1" value="'+f.tiempo+'" onchange="fotos['+i+'].tiempo=Math.max(1,Number(this.value)||5);render()"><button class="mini mr" onclick="eliminar(\'foto\','+i+')">🗑️ Quitar</button></div></div>';}).join("")||'<p class="small">Aún no has elegido fotos.</p>';
+  selectHtml("selVoz",voces,"-- Elige voz --");selectHtml("selMusica",musicas,"-- Elige música --");selectHtml("selMezclaVideo",mezclas,"-- Usar música seleccionada --");
+  var total=fotos.reduce(function(sum,f){return sum+(Number(f.tiempo)||5);},0);document.getElementById("totalFotos").textContent="Total de fotos: "+total+" segundos.";
+  [["Voces",voces,"voz"],["Musicas",musicas,"musica"],["Fotos",fotos,"foto"],["Mezclas",mezclas,"mezcla"],["Videos",videos,"video"]].forEach(function(entry){var target=document.getElementById("caja"+entry[0]),list=entry[1],type=entry[2];if(!target)return;target.innerHTML=list.map(function(item){var media=type==="foto"?'<img class="foto" src="'+item.url+'" alt="">':type==="video"?'<video controls playsinline src="'+item.url+'"></video>':type==="voz"||type==="musica"||type==="mezcla"?'<audio controls src="'+item.url+'"></audio>':"";return '<div class="item"><b>'+safeText(item.name)+'</b>'+media+downloadButton(item.url,item.name)+'</div>';}).join("")||'<p class="small">Todavía no hay archivos.</p>';});
+}
+function eliminar(type,index){var list=type==="voz"?voces:type==="musica"?musicas:fotos;URL.revokeObjectURL(list[index].url);list.splice(index,1);render();}
+function toWav(audioBuffer){var channels=audioBuffer.numberOfChannels,length=audioBuffer.length,rate=audioBuffer.sampleRate,buffer=new ArrayBuffer(44+length*channels*2),view=new DataView(buffer);function writeString(offset,text){for(var i=0;i<text.length;i++)view.setUint8(offset+i,text.charCodeAt(i));}writeString(0,"RIFF");view.setUint32(4,36+length*channels*2,true);writeString(8,"WAVE");writeString(12,"fmt ");view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,channels,true);view.setUint32(24,rate,true);view.setUint32(28,rate*channels*2,true);view.setUint16(32,channels*2,true);view.setUint16(34,16,true);writeString(36,"data");view.setUint32(40,length*channels*2,true);var offset=44;for(var i=0;i<length;i++)for(var ch=0;ch<channels;ch++){var sample=Math.max(-1,Math.min(1,audioBuffer.getChannelData(ch)[i]));view.setInt16(offset,sample<0?sample*32768:sample*32767,true);offset+=2;}return new Blob([buffer],{type:"audio/wav"});}
+async function crearMezcla(){var vi=document.getElementById("selVoz").value,mi=document.getElementById("selMusica").value;if(!audioContextClass){alert("Este navegador no permite mezclar audio.");return;}if(vi===""||mi===""){alert("Elige una voz y una música.");return;}var ctx=new audioContextClass();try{var vbuf=await ctx.decodeAudioData(await voces[Number(vi)].file.arrayBuffer()),mbuf=await ctx.decodeAudioData(await musicas[Number(mi)].file.arrayBuffer());var vs=Math.min(vbuf.duration,Math.max(0,Number(document.getElementById("vozDesde").value)||0)),ms=Math.min(mbuf.duration,Math.max(0,Number(document.getElementById("musDesde").value)||0));var ve=Number(document.getElementById("vozHasta").value)||vbuf.duration,me=Number(document.getElementById("musHasta").value)||mbuf.duration;var vd=Math.max(.1,Math.min(vbuf.duration,ve)-vs),md=Math.max(.1,Math.min(mbuf.duration,me)-ms),duration=Math.max(vd,md),rate=ctx.sampleRate;var offline=new OfflineAudioContext(2,Math.ceil(duration*rate),rate);function addTrack(buf,start,dur,gain,loop){var source=offline.createBufferSource(),node=offline.createGain();source.buffer=buf;source.loop=!!loop;node.gain.value=gain;source.connect(node).connect(offline.destination);source.start(0,start,dur);}addTrack(vbuf,vs,vd,Number(document.getElementById("volVoz").value)/100,false);addTrack(mbuf,ms,duration,Number(document.getElementById("volMusica").value)/100,true);var rendered=await offline.startRendering(),blob=toWav(rendered),url=URL.createObjectURL(blob),name="Mezcla-"+(document.getElementById("nombre").value||"AEONIC")+"-"+Date.now()+".wav";mezclas.push({name:name,url:url,file:blob});render();document.getElementById("mezclaResultado").innerHTML="<b>Mezcla lista: "+safeText(name)+"</b><audio controls src=\""+url+"\"></audio>"+downloadButton(url,name);}catch(error){alert("No se pudo mezclar el audio: "+error.message);}finally{await ctx.close();}}
+function chosenMime(){if(!window.MediaRecorder)return null;var types=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp8,opus","video/webm"];for(var i=0;i<types.length;i++)try{if(MediaRecorder.isTypeSupported(types[i]))return types[i];}catch(_){}return "";}
+function drawVideoFrame(ctx,canvas,image,text,mainText,progress){ctx.fillStyle="#000";ctx.fillRect(0,0,canvas.width,canvas.height);if(image){var scale=Math.min(canvas.width/image.width,canvas.height/image.height),w=image.width*scale,h=image.height*scale;ctx.drawImage(image,(canvas.width-w)/2,(canvas.height-h)/2,w,h);}ctx.fillStyle="rgba(0,0,0,.68)";ctx.fillRect(0,canvas.height-76,canvas.width,76);ctx.fillStyle="#fff";ctx.textAlign="left";ctx.font="bold 24px Arial";ctx.fillText(String(text||mainText).slice(0,48),20,canvas.height-42);ctx.fillStyle="#a855f7";ctx.fillRect(0,canvas.height-7,canvas.width*Math.min(1,progress),7);}
+function makePlayableImage(file){return new Promise(function(resolve,reject){var image=new Image(),url=URL.createObjectURL(file);image.onload=function(){resolve({image:image,url:url});};image.onerror=function(){URL.revokeObjectURL(url);reject(new Error("No se pudo cargar una foto."));};image.src=url;});}
+function audioForVideo(item){return item||null;}
+function stopTracks(stream){if(stream)stream.getTracks().forEach(function(track){track.stop();});}
+async function crearVideo(){
+  var status=document.getElementById("videoResultado");if(!fotos.length){status.textContent="Elige al menos una foto.";return;}
+  if(!window.MediaRecorder||!document.getElementById("videoCanvas").captureStream){status.textContent="Este navegador no admite grabar video desde la página. Actualiza Safari o Chrome.";return;}
+  var selectedMix=document.getElementById("selMezclaVideo").value,selectedMusic=document.getElementById("selMusica").value,audioFile=selectedMix!==""?mezclas[Number(selectedMix)].file:(selectedMusic!==""?musicas[Number(selectedMusic)].file:null);
+  if(!audioFile){status.textContent="Elige una mezcla o una música antes de crear el video.";return;}
+  var button=document.getElementById("btnCrearVideo");button.disabled=true;status.textContent="Preparando video…";var images=[],videoStream=null,audioContext=null,audio=null,audioUrl=null,recorder=null,timer=null;
+  try{
+    for(var i=0;i<fotos.length;i++)images.push(await makePlayableImage(fotos[i].file));
+    var canvas=document.getElementById("videoCanvas"),ctx=canvas.getContext("2d"),seconds=fotos.map(function(f){return Math.max(1,Number(f.tiempo)||5);}),photoDuration=seconds.reduce(function(a,b){return a+b;},0),media=audioFile;
+    audioUrl=URL.createObjectURL(media);audio=new Audio(audioUrl);audio.preload="auto";await new Promise(function(resolve,reject){audio.oncanplaythrough=resolve;audio.onerror=function(){reject(new Error("No se pudo abrir el audio elegido."));};audio.load();});
+    var audioDuration=Number.isFinite(audio.duration)?audio.duration:photoDuration;var duration=Math.min(Math.max(photoDuration,audioDuration),300);audio.currentTime=0;
+    videoStream=canvas.captureStream(24);var tracks=videoStream.getVideoTracks();
+    if(audioContextClass){audioContext=new audioContextClass();await audioContext.resume();var source=audioContext.createMediaElementSource(audio);var destination=audioContext.createMediaStreamDestination();source.connect(destination);source.connect(audioContext.destination);destination.stream.getAudioTracks().forEach(function(t){tracks.push(t);});}
+    var combined=new MediaStream(tracks),mime=chosenMime(),options={};if(mime)options.mimeType=mime;options.videoBitsPerSecond=2500000;
+    recorder=new MediaRecorder(combined,options);var chunks=[];recorder.ondataavailable=function(event){if(event.data&&event.data.size)chunks.push(event.data);};
+    var done=new Promise(function(resolve,reject){recorder.onerror=function(event){reject(event.error||new Error("Error de grabación."));};recorder.onstop=resolve;});
+    drawVideoFrame(ctx,canvas,images[0].image,fotos[0].texto,document.getElementById("textoVideo").value,0);recorder.start(500);await audio.play();
+    var start=performance.now();
+    await new Promise(function(resolve){timer=setInterval(function(){var elapsed=(performance.now()-start)/1000,acc=0,index=0;for(var j=0;j<seconds.length;j++){if(elapsed<acc+seconds[j]){index=j;break;}acc+=seconds[j];index=Math.min(j,seconds.length-1);}drawVideoFrame(ctx,canvas,images[index].image,fotos[index].texto,document.getElementById("textoVideo").value,elapsed/duration);status.textContent="Creando video… "+Math.min(100,Math.floor(elapsed/duration*100))+"%";if(elapsed>=duration||audio.ended){clearInterval(timer);timer=null;resolve();}},100);});
+    if(recorder.state!=="inactive")recorder.stop();await done;audio.pause();stopTracks(combined);if(audioContext)await audioContext.close();
+    var type=(recorder.mimeType||((chunks[0]&&chunks[0].type)||"video/webm"));var blob=new Blob(chunks,{type:type}),extension=type.indexOf("mp4")>=0?"mp4":"webm",name="Video-"+(document.getElementById("nombre").value||"AEONIC")+"-"+Date.now()+"."+extension,url=URL.createObjectURL(blob),file;
+    try{file=new File([blob],name,{type:type});}catch(_){file=null;}
+    videos.push({name:name,url:url,file:blob,type:type});render();
+    var shareButton=document.createElement("button");shareButton.className="btn b";shareButton.textContent="📤 Compartir o guardar video";shareButton.onclick=async function(){if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});return;}catch(error){if(error.name==="AbortError")return;}}var link=document.createElement("a");link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();};
+    var preview=document.createElement("video");preview.controls=true;preview.playsInline=true;preview.src=url;status.innerHTML="✅ Video listo ("+safeText(extension.toUpperCase())+"). Elige compartir o guardar para exportarlo.";status.appendChild(preview);status.appendChild(shareButton);
+  }catch(error){if(timer)clearInterval(timer);if(recorder&&recorder.state!=="inactive")try{recorder.stop();}catch(_){}if(audio)audio.pause();stopTracks(videoStream);if(audioContext)try{await audioContext.close();}catch(_){}status.textContent="No se pudo crear el video: "+error.message;}
+  finally{images.forEach(function(entry){URL.revokeObjectURL(entry.url);});if(audioUrl)URL.revokeObjectURL(audioUrl);button.disabled=false;}
+}
+render();
+</script>
 </body>
 </html>

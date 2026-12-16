@@ -1,4 +1,4 @@
-const CACHE_NAME = "aeonic-joss-v1";
+const CACHE_NAME = "aeonic-joss-v2";
 const APP_FILES = ["./", "./index.html", "./videos.html", "./manifest.webmanifest", "./icon.svg", "./icon.png"];
 
 self.addEventListener("install", function (event) {
